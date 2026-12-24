@@ -26,58 +26,37 @@ html
 
   <main class="container section-padding">
     <h1 class="page-title">Daily Bake Menu</h1>
-    <p class="page-subtitle">All items are baked fresh in small batches. Once a batch sells out, it's gone until tomorrow!</p>
+    <p class="page-subtitle">All items are baked fresh in small batches. Filter by category or save favorites to your Bakery Box for your next visit!</p>
+
+    <!-- Interactive Category Filter Buttons -->
+    <div class="filter-bar" role="group" aria-label="Filter menu by category">
+      <button type="button" class="filter-btn active" data-category="all">All Items</button>
+      <button type="button" class="filter-btn" data-category="breads">Artisan Breads</button>
+      <button type="button" class="filter-btn" data-category="pastries">Pastries &amp; Sweets</button>
+    </div>
 
     <div class="menu-columns">
-      <section class="menu-category">
-        <h2>Artisan Breads</h2>
-        <div class="menu-item">
-          <div>
-            <h3>Country Sourdough Loaf</h3>
-            <p>Organic stone-milled wheat, water, sea salt, wild starter.</p>
-          </div>
-          <span class="price">$8.50</span>
-        </div>
-        <div class="menu-item">
-          <div>
-            <h3>Rosemary Olive Oil Focaccia</h3>
-            <p>Crisp golden crust topped with fresh garden rosemary and flaky salt.</p>
-          </div>
-          <span class="price">$6.50</span>
-        </div>
-        <div class="menu-item">
-          <div>
-            <h3>Seeded Multigrain Batard</h3>
-            <p>Hearty blend of flax, sunflower, and toasted sesame seeds.</p>
-          </div>
-          <span class="price">$9.00</span>
-        </div>
+      <!-- Dynamic Menu List Rendered via JavaScript -->
+      <section class="menu-category" aria-live="polite">
+        <h2 id="menu-section-heading">All Fresh Bakes</h2>
+        <div id="menu-list"></div>
       </section>
 
-      <section class="menu-category">
-        <h2>Pastries &amp; Sweets</h2>
-        <div class="menu-item">
-          <div>
-            <h3>Brown Butter Cinnamon Roll</h3>
-            <p>Warm brioche roll with spiced brown butter and vanilla glaze.</p>
+      <!-- Interactive Saved Favorites / Bakery Box Tracker -->
+      <aside class="visit-box bakery-box-panel" aria-live="polite">
+        <h2>My Bakery Box (<span id="box-count">0</span>)</h2>
+        <p class="box-hint">Save items you want to pick up in-store. Your box stays saved even if you close the tab.</p>
+        <ul id="bakery-box-list" class="box-list">
+          <li class="empty-box-msg">No items saved yet. Click "+ Save" next to any treat!</li>
+        </ul>
+        <div class="box-footer">
+          <p class="box-total">Estimated Total: <strong id="box-total">$0.00</strong></p>
+          <div class="box-actions">
+            <a href="about.html" class="btn btn-small">Pre-Order Inquiry</a>
+            <button type="button" id="clear-box-btn" class="btn-outline">Clear Box</button>
           </div>
-          <span class="price">$5.25</span>
         </div>
-        <div class="menu-item">
-          <div>
-            <h3>Honey Almond Croissant</h3>
-            <p>Laminated butter pastry stuffed with roasted almond cream.</p>
-          </div>
-          <span class="price">$5.75</span>
-        </div>
-        <div class="menu-item">
-          <div>
-            <h3>Dark Chocolate Sea Salt Cookie</h3>
-            <p>Chewy brown-sugar cookie with 70% dark chocolate chunks.</p>
-          </div>
-          <span class="price">$3.75</span>
-        </div>
-      </section>
+      </aside>
     </div>
   </main>
 
@@ -87,5 +66,7 @@ html
       <p>&copy; 2026 North Star Bakery. All rights reserved.</p>
     </div>
   </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
