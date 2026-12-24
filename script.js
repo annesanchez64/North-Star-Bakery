@@ -1,9 +1,5 @@
-javascript
-/* ==========================================================================
-   North Star Bakery - Interactive Menu, Favorites Storage & Form Validation
-   ========================================================================== */
+/* North Star Bakery - Interactive Menu, Favorites Storage & Form Validation */
 
-// Data Structure 1: Array of menu item objects
 const MENU_ITEMS = [
   {
     id: "sourdough",
@@ -49,7 +45,6 @@ const MENU_ITEMS = [
   }
 ];
 
-// Data Structure 2: Array of customer storage configuration objects
 const DEFAULT_CUSTOMER_PROFILES = [
   {
     customerKey: "nsb_customer_profile",
@@ -60,18 +55,15 @@ const DEFAULT_CUSTOMER_PROFILES = [
 
 const STORAGE_KEYS = DEFAULT_CUSTOMER_PROFILES[0];
 
-// Helper: Retrieve saved Bakery Box items from localStorage
 function getSavedBakeryBox() {
   const raw = localStorage.getItem(STORAGE_KEYS.boxKey);
   return raw ? JSON.parse(raw) : [];
 }
 
-// Helper: Save Bakery Box items to localStorage
 function saveBakeryBox(items) {
   localStorage.setItem(STORAGE_KEYS.boxKey, JSON.stringify(items));
 }
 
-// Render filtered menu items dynamically on menu.html
 function renderMenuItems(category) {
   const menuList = document.getElementById("menu-list");
   const heading = document.getElementById("menu-section-heading");
@@ -114,7 +106,6 @@ function renderMenuItems(category) {
   });
 }
 
-// Toggle an item in the user's saved Bakery Box
 function toggleBakeryBoxItem(itemId, activeCategory) {
   const box = getSavedBakeryBox();
   const existingIndex = box.findIndex((entry) => entry.id === itemId);
@@ -133,7 +124,6 @@ function toggleBakeryBoxItem(itemId, activeCategory) {
   renderBakeryBox();
 }
 
-// Render the My Bakery Box sidebar and calculate total
 function renderBakeryBox() {
   const boxList = document.getElementById("bakery-box-list");
   const boxCount = document.getElementById("box-count");
@@ -165,7 +155,6 @@ function renderBakeryBox() {
   boxTotal.textContent = `$${total.toFixed(2)}`;
 }
 
-// Initialize interactive menu page controls
 function initMenuPage() {
   const menuList = document.getElementById("menu-list");
   if (!menuList) return;
@@ -214,7 +203,6 @@ function initMenuPage() {
   renderBakeryBox();
 }
 
-// Helper: Show or clear field validation error messages
 function setFieldError(inputEl, errorEl, message) {
   if (message) {
     errorEl.textContent = message;
@@ -225,7 +213,6 @@ function setFieldError(inputEl, errorEl, message) {
   }
 }
 
-// Validate all fields on the Custom Order Form
 function validateOrderForm() {
   const nameInput = document.getElementById("customer-name");
   const emailInput = document.getElementById("customer-email");
@@ -239,7 +226,6 @@ function validateOrderForm() {
 
   let isValid = true;
 
-  // 1. Required field check: Name
   if (nameInput.value.trim() === "") {
     setFieldError(nameInput, nameError, "Please enter your full name so we can label your order.");
     isValid = false;
@@ -247,7 +233,6 @@ function validateOrderForm() {
     setFieldError(nameInput, nameError, "");
   }
 
-  // 2. Email format validation
   const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   if (emailInput.value.trim() === "") {
     setFieldError(emailInput, emailError, "Please enter an email address for order confirmation.");
@@ -259,7 +244,6 @@ function validateOrderForm() {
     setFieldError(emailInput, emailError, "");
   }
 
-  // 3. Numeric range validation (1 to 100)
   const qtyValue = Number(quantityInput.value);
   if (quantityInput.value.trim() === "" || Number.isNaN(qtyValue) || qtyValue < 1 || qtyValue > 100) {
     setFieldError(quantityInput, quantityError, "Please enter a quantity between 1 and 100 items.");
@@ -268,7 +252,6 @@ function validateOrderForm() {
     setFieldError(quantityInput, quantityError, "");
   }
 
-  // 4. Minimum length check (15 characters)
   if (notesInput.value.trim().length < 15) {
     setFieldError(notesInput, notesError, "Please provide at least 15 characters describing your items and pickup date.");
     isValid = false;
@@ -279,7 +262,6 @@ function validateOrderForm() {
   return isValid;
 }
 
-// Pre-fill form with saved customer profile and saved Bakery Box items from localStorage
 function loadSavedOrderContext() {
   const nameInput = document.getElementById("customer-name");
   const emailInput = document.getElementById("customer-email");
@@ -304,7 +286,6 @@ function loadSavedOrderContext() {
   }
 }
 
-// Initialize Custom Order Form validation and storage on about.html
 function initOrderForm() {
   const form = document.getElementById("custom-order-form");
   if (!form) return;
@@ -334,7 +315,6 @@ function initOrderForm() {
   });
 }
 
-// Run page initializers once DOM is ready
 document.addEventListener("DOMContentLoaded", () => {
   initMenuPage();
   initOrderForm();
