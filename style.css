@@ -1,0 +1,226 @@
+css
+/* Color Palette Variables
+   Cream:    #FFF8F0
+   Brown:    #6B3E26
+   Peach:    #D88C5A
+   Charcoal: #2F2A26
+*/
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #FFF8F0;
+  color: #2F2A26;
+  font-family: 'Open Sans', sans-serif;
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+}
+
+h1, h2, h3, .logo {
+  font-family: 'Playfair Display', serif;
+  color: #6B3E26;
+}
+
+.container {
+  width: 90%;
+  max-width: 1050px;
+  margin: 0 auto;
+}
+
+/* Header & Navigation (Flexbox) */
+.site-header {
+  background-color: #6B3E26;
+  padding: 1rem 0;
+  border-bottom: 4px solid #D88C5A;
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  color: #FFF8F0;
+  font-size: 1.6rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav-links a {
+  color: #FFF8F0;
+  text-decoration: none;
+  font-weight: 600;
+  padding-bottom: 0.25rem;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  border-bottom: 2px solid #D88C5A;
+}
+
+/* Hero Section */
+.hero {
+  background-color: #6B3E26;
+  color: #FFF8F0;
+  padding: 4rem 0;
+  text-align: center;
+}
+
+.hero h1 {
+  color: #FFF8F0;
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.hero p {
+  max-width: 650px;
+  margin: 0 auto 1.75rem auto;
+  font-size: 1.1rem;
+}
+
+.btn {
+  display: inline-block;
+  background-color: #D88C5A;
+  color: #2F2A26;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 0.8rem 1.6rem;
+  border-radius: 6px;
+}
+
+.btn:hover {
+  background-color: #FFF8F0;
+}
+
+/* Content Sections & Flexbox Cards */
+.section-padding {
+  padding: 3rem 0;
+}
+
+.section-title,
+.page-title {
+  font-size: 2rem;
+  margin-bottom: 0.75rem;
+  text-align: center;
+}
+
+.page-subtitle {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 2.5rem auto;
+}
+
+.card-grid {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.card {
+  flex: 1;
+  background-color: #FFF8F0;
+  border: 2px solid #D88C5A;
+  border-radius: 8px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card h3 {
+  font-size: 1.35rem;
+  margin-bottom: 0.5rem;
+}
+
+.price {
+  display: inline-block;
+  margin-top: 1rem;
+  font-weight: 600;
+  color: #6B3E26;
+  font-size: 1.1rem;
+}
+
+/* Menu & About Layouts (Flexbox) */
+.menu-columns,
+.about-layout {
+  display: flex;
+  gap: 2rem;
+}
+
+.menu-category,
+.about-box {
+  flex: 2;
+}
+
+.visit-box {
+  flex: 1;
+  background-color: #FFF8F0;
+  border: 2px solid #D88C5A;
+  border-radius: 8px;
+  padding: 1.5rem;
+}
+
+.menu-category h2,
+.about-box h2,
+.visit-box h2 {
+  border-bottom: 2px solid #D88C5A;
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.menu-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.about-box p,
+.visit-box p {
+  margin-bottom: 1rem;
+}
+
+/* Footer */
+.site-footer {
+  background-color: #2F2A26;
+  color: #FFF8F0;
+  text-align: center;
+  padding: 1.5rem 0;
+  font-size: 0.9rem;
+}
+
+/* Responsive Media Query */
+@media (max-width: 768px) {
+  .nav-container,
+  .card-grid,
+  .menu-columns,
+  .about-layout {
+    flex-direction: column;
+  }
+
+  .nav-container {
+    gap: 0.75rem;
+  }
+
+  .hero h1 {
+    font-size: 1.9rem;
+  }
+}
