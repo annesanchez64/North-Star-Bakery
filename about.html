@@ -31,6 +31,41 @@ html
         <h2>Rooted in Tradition</h2>
         <p>Founded in 2021, North Star Bakery began with a single deck oven and a commitment to slow fermentation and honest ingredients. We partner with regional grain mills and local dairy farms to bring warm, comforting baked goods to our neighborhood table.</p>
         <p>Whether you are stopping in for your morning espresso and croissant or picking up a loaf for family dinner, our doors are always open.</p>
+
+        <!-- Custom Order & Pickup Inquiry Form -->
+        <div class="order-form-wrapper">
+          <h2>Custom Order &amp; Pickup Inquiry</h2>
+          <p id="saved-box-banner" class="saved-banner" hidden></p>
+
+          <form id="custom-order-form" novalidate>
+            <div class="form-group">
+              <label for="customer-name">Full Name *</label>
+              <input type="text" id="customer-name" name="customerName" placeholder="e.g., Jordan Taylor">
+              <span class="error-msg" id="name-error" aria-live="polite"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="customer-email">Email Address *</label>
+              <input type="email" id="customer-email" name="customerEmail" placeholder="e.g., jordan@example.com">
+              <span class="error-msg" id="email-error" aria-live="polite"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="item-quantity">Estimated Quantity / Servings (1–100) *</label>
+              <input type="number" id="item-quantity" name="itemQuantity" min="1" max="100" placeholder="e.g., 12">
+              <span class="error-msg" id="quantity-error" aria-live="polite"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="order-notes">Order Details &amp; Preferred Pickup Date *</label>
+              <textarea id="order-notes" name="orderNotes" rows="4" placeholder="Tell us which loaves, pastries, or custom cakes you would like (minimum 15 characters)..."></textarea>
+              <span class="error-msg" id="notes-error" aria-live="polite"></span>
+            </div>
+
+            <button type="submit" class="btn">Submit Custom Inquiry</button>
+            <p id="form-success-msg" class="success-msg" aria-live="polite" hidden></p>
+          </form>
+        </div>
       </section>
 
       <aside class="visit-box">
@@ -48,5 +83,7 @@ html
       <p>&copy; 2026 North Star Bakery. All rights reserved.</p>
     </div>
   </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
